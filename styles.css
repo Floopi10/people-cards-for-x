@@ -5,6 +5,13 @@
 .pc-face { width: 44px; height: 44px; border-radius: 50%; flex: none; }
 .pc-who { flex: 1; min-width: 0; }
 .pc-name { font-weight: 700; font-size: 1.1em; overflow-wrap: anywhere; }
+.pc-badge { display: inline-flex; margin-left: 5px; vertical-align: -3px; }
+.pc-badge svg { width: 17px; height: 17px; }
+.pc-badge svg > :first-child { fill: currentColor; stroke: none; }
+.pc-badge svg > :last-child { stroke: #fff; stroke-width: 2.4; }
+.pc-badge.is-person { color: #3b82f6; }
+.pc-badge.is-company { color: #c99212; }
+.pc-badge.is-government { color: #7d8590; }
 .pc-open { flex: none; }
 .pc-bio { margin-top: 10px; white-space: pre-line; overflow-wrap: anywhere; }
 .pc-post { display: block; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--background-secondary); color: var(--text-normal) !important; text-decoration: none !important; overflow-wrap: anywhere; }

@@ -48,7 +48,8 @@ export function byNote(all: Mention[]): (Mention & { times: number })[] {
   return [...out.values()];
 }
 
-export interface Profile { handle: string; name: string; bio: string; avatar: string; followers: string; post?: { id: string; text: string; at: number }; at: number }
+export type Badge = "person" | "company" | "government" | "";
+export interface Profile { handle: string; name: string; badge: Badge; bio: string; avatar: string; followers: string; post?: { id: string; text: string; at: number }; at: number }
 
 export const timeOf = (id: string) => Number((BigInt(id) >> 22n) + 1288834974657n); // the id itself holds the time
 
@@ -62,6 +63,9 @@ export function readProfile(doc: Document, handle: string, now = Date.now()): Pr
     const next = up.nextElementSibling;
     if (next?.getAttribute("dir") === "auto") bio = (next.textContent ?? "").trim();
   }
+  // The checkmark sits next to the name. Its icon is named after the kind of account.
+  const mark = h1.parentElement?.querySelector("svg use")?.getAttribute("href") ?? "";
+  const badge: Badge = /verified-business/.test(mark) ? "company" : /verified-government/.test(mark) ? "government" : /verified/.test(mark) ? "person" : "";
   const img = Array.from(doc.querySelectorAll("main img[alt]")).find((i) => i.getAttribute("alt")?.toLowerCase() === `@${me}`)?.getAttribute("src") ?? "";
   const link = Array.from(doc.querySelectorAll('main a[href$="followers"]')).find((a) => a.getAttribute("href")?.toLowerCase().startsWith(`/${me}/`));
   const real = link?.getAttribute("href")?.split("/")[1] || handle;
@@ -77,7 +81,7 @@ export function readProfile(doc: Document, handle: string, now = Date.now()): Pr
     post = { id: m[2], text: (body?.textContent ?? "").trim(), at: timeOf(m[2]) };
   }
   return {
-    handle: real, name: h1.textContent?.trim() || handle, bio,
+    handle: real, name: h1.textContent?.trim() || handle, badge, bio,
     avatar: /^https:\/\/pbs\.twimg\.com\//.test(img) ? img.replace("_400x400", "_x96") : "",
     followers: (link?.textContent ?? "").replace(/followers?/i, "").trim(), post, at: now,
   };

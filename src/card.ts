@@ -1,6 +1,9 @@
+import { setIcon } from "obsidian";
 import type PeopleCards from "./main";
 import type { Look } from "./main";
 import { ago, around, brief, byNote, talkedText, today } from "./handles";
+
+const BADGE = { person: "Verified account", company: "Verified organization", government: "Government account" };
 
 // The popover. It stays while the mouse is over the handle or the card, or while you type in it.
 export class Card {
@@ -70,7 +73,8 @@ export class Card {
     const top = x.createDiv({ cls: "pc-top" });
     if (p.avatar) top.createEl("img", { cls: "pc-face", attr: { src: p.avatar, alt: "", referrerpolicy: "no-referrer" } });
     const who = top.createDiv({ cls: "pc-who" });
-    who.createDiv({ cls: "pc-name", text: p.name });
+    const name = who.createDiv({ cls: "pc-name", text: p.name });
+    if (p.badge) setIcon(name.createSpan({ cls: `pc-badge is-${p.badge}`, attr: { role: "img", "aria-label": BADGE[p.badge] } }), "badge-check");
     who.createDiv({ cls: "pc-dim", text: [`@${p.handle}`, p.followers && `${p.followers} followers`].filter(Boolean).join(" · ") });
     top.createEl("a", { cls: "pc-open", text: "Open X", href: `https://x.com/${p.handle}` });
     if (p.bio) x.createDiv({ cls: "pc-bio", text: p.bio.replace(/\n{2,}/g, "\n") });

@@ -27,9 +27,11 @@ const art = (h: string, n: number, t: string) => `<article><a href="/${h}/status
 const page = (html: string) => parseHTML(`<html><body>${html}</body></html>`).document as unknown as Document;
 
 test("reads a public profile and picks the latest own post, not the pinned one or a repost", () => {
-  const p = readProfile(page(`<main><div><div><img alt="@Ann" src="https://pbs.twimg.com/profile_images/1/a_400x400.jpg"></div><div><span><h1 dir="auto">Ann Lee</h1></span><span><span dir="ltr">@Ann</span></span></div></div><div dir="auto"><span>Builds things. </span><a href="/acme">@acme</a></div><a href="/Ann/following"><span>5</span> Following</a><a href="/Ann/verified_followers"><div><span>19.2K</span> <span>Followers</span></div></a>${art("Ann", 1, "pinned")}${art("zed", 9, "shared")}${art("Ann", 5, "latest")}</main>`), "ann", 7)!;
+  const p = readProfile(page(`<main><div><div><img alt="@Ann" src="https://pbs.twimg.com/profile_images/1/a_400x400.jpg"></div><div><span><h1 dir="auto">Ann Lee</h1><div><span aria-label="Verified account"><svg><use href="#icon-verified-business-color"></use></svg></span></div></span><span><span dir="ltr">@Ann</span></span></div></div><div dir="auto"><span>Builds things. </span><a href="/acme">@acme</a></div><a href="/Ann/following"><span>5</span> Following</a><a href="/Ann/verified_followers"><div><span>19.2K</span> <span>Followers</span></div></a>${art("Ann", 1, "pinned")}${art("zed", 9, "shared")}${art("Ann", 5, "latest")}</main>`), "ann", 7)!;
   assert.deepEqual([p.handle, p.name, p.bio, p.followers, p.at], ["Ann", "Ann Lee", "Builds things. @acme", "19.2K", 7]);
   assert.ok(p.avatar.endsWith("a_x96.jpg"));
+  const badge = (icon: string) => readProfile(page(`<main><span><h1>Ann</h1>${icon && `<svg><use href="#icon-verified-${icon}-color"></use></svg>`}</span><article><svg><use href="#icon-verified-premium-color"></use></svg></article></main>`), "ann")!.badge;
+  assert.deepEqual([p.badge, badge("premium"), badge("government"), badge("")], ["company", "person", "government", ""]);
   assert.deepEqual(p.post, { id: id(5), text: "latest", at: timeOf(id(5)) });
   assert.equal(readProfile(page("<p>nothing</p>"), "ann"), null);
 });

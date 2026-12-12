@@ -8,7 +8,7 @@ If you write about people you know from X, your notes fill up with handles that 
 
 ## What's on the card
 
-- **From X:** name, bio, follower count and the latest post.
+- **From X:** name, verification badge (blue for people, gold for companies, grey for governments), bio, follower count and the latest post.
 - **From you:** one line to remember them by, and a **Talked today** button. The card then counts the days since.
 - **From your vault:** the notes that mention them, most recently edited first. Click one to jump to the line.
 

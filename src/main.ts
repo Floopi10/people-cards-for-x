@@ -112,7 +112,7 @@ export default class PeopleCards extends Plugin {
   // ---- what X says: the public page, kept for a day ----
   async look(h: string): Promise<Look> {
     const k = h.toLowerCase(), old = this.data.profiles[k];
-    if (old && Date.now() - old.at < 864e5) return { profile: old };
+    if (old?.badge !== undefined && Date.now() - old.at < 864e5) return { profile: old };
     const busy = this.loading.get(k);
     if (busy) return busy;
     const job = this.fetch(h, old).finally(() => this.loading.delete(k));
