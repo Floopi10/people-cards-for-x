@@ -28,7 +28,7 @@ Click the contact icon in the left ribbon to see all people from your notes, the
 - Profiles are kept for a day, so a follower count can be up to 24 hours old.
 - Desktop only for now, Obsidian 1.8 or newer.
 
-## What it sends
+## Network use
 
 Your notes are read on your computer and never leave it.
 

@@ -18,7 +18,7 @@ export default class PeopleCards extends Plugin {
   private redraw = 0;
 
   async onload() {
-    this.data = { ...structuredClone(DEFAULTS), ...(await this.loadData()) };
+    this.data = { ...structuredClone(DEFAULTS), ...((await this.loadData()) as Partial<Data> | null) };
     this.registerView(VIEW, (l) => new PeopleView(l, this));
     this.addRibbonIcon("contact-round", "People from X", () => void this.openList());
     this.addCommand({ id: "people", name: "Show people", callback: () => void this.openList() });
@@ -29,7 +29,7 @@ export default class PeopleCards extends Plugin {
       this.registerDomEvent(doc, "mouseover", (e) => this.over(e));
       this.registerDomEvent(doc, "keydown", (e) => { if (e.key === "Escape") this.close(); });
     };
-    listen(document);
+    listen(this.app.workspace.rootSplit.doc);
     this.registerEvent(this.app.workspace.on("window-open", (w) => listen(w.doc)));
     this.app.workspace.onLayoutReady(() => window.setTimeout(() => void this.index(), 1500));
     const v = this.app.vault;

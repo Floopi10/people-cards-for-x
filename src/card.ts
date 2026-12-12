@@ -32,7 +32,7 @@ export class Card {
     this.opening = window.setTimeout(() => this.open(), delay);
   }
   isFor(h: string, a: HTMLElement) { return this.anchor === a && this.h === h; }
-  private typing() { return this.el.ownerDocument.activeElement instanceof HTMLInputElement && this.el.contains(this.el.ownerDocument.activeElement); }
+  private typing() { const a = this.el.ownerDocument.activeElement; return !!a && a.tagName === "INPUT" && this.el.contains(a); }
   destroy() {
     window.clearTimeout(this.opening);
     window.clearTimeout(this.closing);
