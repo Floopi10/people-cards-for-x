@@ -1,0 +1,22 @@
+{
+  "name": "people-cards-for-x",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hover any @handle in your notes to see who they are on X, what they posted last and everything you wrote about them. No login, no API key.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit -p .",
+    "test": "node --test --experimental-transform-types --import ./test/resolve.mjs test/*.test.ts",
+    "build": "npm run check && node esbuild.config.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "linkedom": "0.18.5",
+    "obsidian": "1.7.2",
+    "typescript": "5.6.3",
+    "@codemirror/language": "6.10.3",
+    "@codemirror/state": "6.4.1",
+    "@codemirror/view": "6.34.1"
+  }
+}

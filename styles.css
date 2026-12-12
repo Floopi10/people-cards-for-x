@@ -1,0 +1,27 @@
+.pc-handle { text-decoration: underline dotted var(--text-faint); text-underline-offset: 3px; }
+.pc-card { position: fixed; z-index: var(--layer-popover, 30); box-sizing: border-box; width: 350px; max-height: min(640px, calc(100vh - 16px)); overflow: auto; padding: 14px; border-radius: 12px; background: var(--background-primary); border: 1px solid var(--background-modifier-border); box-shadow: var(--shadow-l); font-family: var(--font-interface); font-size: var(--font-ui-small); line-height: 1.45; color: var(--text-normal); }
+.pc-dim { color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.pc-top { display: flex; align-items: center; gap: 10px; }
+.pc-face { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.pc-who { flex: 1; min-width: 0; }
+.pc-name { font-weight: 700; font-size: 1.1em; overflow-wrap: anywhere; }
+.pc-open { flex: none; }
+.pc-bio { margin-top: 10px; white-space: pre-line; overflow-wrap: anywhere; }
+.pc-post { display: block; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--background-secondary); color: var(--text-normal) !important; text-decoration: none !important; overflow-wrap: anywhere; }
+.pc-mine { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--background-modifier-border); }
+.pc-mine input { width: 100%; }
+.pc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.pc-notes { margin-top: 12px; }
+.pc-card .pc-line, .pc-people .pc-person { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; border-radius: 6px; padding: 6px 8px; margin-top: 2px; overflow-wrap: anywhere; }
+.pc-card .pc-line:hover, .pc-people .pc-person:hover { background: var(--background-modifier-hover); }
+.pc-card button:focus-visible, .pc-people button:focus-visible { outline: 2px solid var(--color-accent); }
+.pc-file { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-quote { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--text-muted); }
+.pc-foot { display: flex; gap: 14px; margin-top: 12px; }
+.pc-foot button { all: unset; cursor: pointer; color: var(--text-muted); font-size: var(--font-ui-smaller); }
+.pc-foot button:hover { color: var(--text-normal); }
+.pc-bar { display: flex; gap: 6px; margin-bottom: 8px; }
+.pc-bar input { flex: 1; min-width: 0; }
+.pc-bar .is-active { color: var(--text-accent); }
+.pc-people .pc-person { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.pc-at { min-width: 0; overflow-wrap: anywhere; }
