@@ -1,7 +1,7 @@
 {
   "id": "people-cards-for-x",
   "name": "People Cards for X",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "minAppVersion": "1.8.0",
   "description": "Hover an X handle in your notes to see who the person is, what they posted last and everything you wrote about them. No login or API key.",
   "author": "fluixoo",

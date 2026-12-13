@@ -29,9 +29,11 @@ export default class PeopleCards extends Plugin {
       this.registerDomEvent(doc, "mouseover", (e) => this.over(e));
       this.registerDomEvent(doc, "keydown", (e) => { if (e.key === "Escape") this.close(); });
     };
-    listen(this.app.workspace.rootSplit.doc);
     this.registerEvent(this.app.workspace.on("window-open", (w) => listen(w.doc)));
-    this.app.workspace.onLayoutReady(() => window.setTimeout(() => void this.index(), 1500));
+    this.app.workspace.onLayoutReady(() => {
+      listen(this.app.workspace.rootSplit.doc); // the main window doesn't exist before this point on a cold start
+      window.setTimeout(() => void this.index(), 1500);
+    });
     const v = this.app.vault;
     this.registerEvent(v.on("modify", (f) => void this.reindex(f)));
     this.registerEvent(v.on("create", (f) => { if (this.ready) void this.reindex(f); }));

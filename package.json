@@ -1,6 +1,6 @@
 {
   "name": "people-cards-for-x",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "description": "Hover an X handle in your notes to see who the person is, what they posted last and everything you wrote about them. No login or API key.",
   "license": "MIT",
